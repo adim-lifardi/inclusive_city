@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Detail Laporan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4f46e5;
+      --primary-hover: #4338ca;
+      --danger-color: #dc2626;
+      --secondary-color: #f9fafb;
+      --text-color: #374151;
+      --shadow: 0 6px 12px rgba(0,0,0,0.08);
+      --border-radius: 10px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: var(--secondary-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      padding: 25px;
+    }
+
+    a.back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    a.back-link:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    h3 {
+      margin-top: 25px;
+      font-size: 1.3rem;
+      color: var(--primary-color);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      background: #f3f4f6;
+      border-radius: var(--border-radius);
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    ul li p {
+      margin: 0 0 6px;
+    }
+
+    ul li small {
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-delete {
+      background-color: var(--danger-color);
+      color: #fff;
+    }
+
+    .btn-delete:hover {
+      background-color: #b91c1c;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/user/reports" class="back-link">← Kembali</a>
+    <h2>{{ .report.Title }}</h2>
+    <p><strong>Status:</strong> {{ .report.Status }}</p>
+    <p><strong>Deskripsi:</strong> {{ .report.Description }}</p>
+
+    <!-- Balasan admin -->
+    <h3>Balasan Admin</h3>
+    <ul>
+      {{ range .report.Replies }}
+        <li>
+          <p>{{ .ReplyText }}</p>
+          <small>Dikirim pada {{ .CreatedAt }}</small>
+        </li>
+      {{ else }}
+        <li><em>Belum ada balasan dari admin.</em></li>
+      {{ end }}
+    </ul>
+
+    <!-- Tombol hapus -->
+    <div style="margin-top:20px;">
+      <form action="/reports/{{ .report.ReportID }}/delete" method="post" style="display:inline;">
+        <button type="submit" class="btn-delete" onclick="return confirm('Yakin hapus laporan ini?')">Hapus</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

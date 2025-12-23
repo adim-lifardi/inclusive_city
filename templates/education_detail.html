@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <title>{{ .education.Title }} - Materi Edukasi</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4f46e5;
+      --secondary-color: #f9fafb;
+      --text-color: #374151;
+      --light-gray: #e5e7eb;
+      --shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+      --border-radius: 14px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: var(--secondary-color);
+      color: var(--text-color);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin: 20px;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .back-link:hover {
+      color: #3730a3;
+      text-decoration: underline;
+    }
+
+    .header {
+      padding: 30px;
+      background: linear-gradient(135deg, var(--primary-color), #7c3aed);
+      color: white;
+    }
+
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 2.2rem;
+      font-weight: 600;
+    }
+
+    .meta {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 25px;
+      font-size: 1.15rem;
+    }
+
+    .content p {
+      margin: 0;
+    }
+
+    .media {
+      padding: 0 25px 25px;
+      text-align: center;
+    }
+
+    .media img,
+    .media video {
+      max-width: 100%;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .media img:hover,
+    .media video:hover {
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      .container {
+        margin: 0;
+      }
+      h2 {
+        font-size: 1.6rem;
+      }
+      .content {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="{{ .backURL }}" class="back-link">← Kembali ke daftar edukasi</a>
+
+    <div class="header">
+      <h2>{{ .education.Title }}</h2>
+      <div class="meta">Dibuat pada {{ .education.CreatedAt }}</div>
+    </div>
+
+    <div class="content">
+      <p>{{ .education.Content }}</p>
+    </div>
+
+    <div class="media">
+      {{ if eq .education.MediaType "image" }}
+      <img src="{{ .education.MediaPath }}" alt="Materi Edukasi">
+      {{ else if eq .education.MediaType "video" }}
+      <video controls src="{{ .education.MediaPath }}"></video>
+      {{ end }}
+    </div>
+  </div>
+</body>
+</html>

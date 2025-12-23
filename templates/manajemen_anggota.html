@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Manajemen Anggota/Warga</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4f46e5;
+      --primary-hover: #4338ca;
+      --danger-color: #dc2626;
+      --secondary-color: #f9fafb;
+      --text-color: #374151;
+      --shadow: 0 6px 12px rgba(0,0,0,0.08);
+      --border-radius: 10px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: var(--secondary-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    /* Navbar */
+       .navbar {
+      background: linear-gradient(90deg, #2563eb, #1e40af);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: #fff;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .navbar a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+    }
+    h2, h3 {
+      margin-top: 20px;
+      color: var(--primary-color);
+    }
+
+    /* Table */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: #fff;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background-color: #f3f4f6;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #f9fafb;
+    }
+
+    form {
+      display: inline-block;
+      margin: 4px 0;
+    }
+
+    input, select {
+      padding: 8px;
+      margin: 4px 0;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-update {
+      background-color: var(--primary-color);
+      color: #fff;
+    }
+
+    .btn-update:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-delete {
+      background-color: var(--danger-color);
+      color: #fff;
+    }
+
+    .btn-delete:hover {
+      background-color: #b91c1c;
+    }
+
+    /* Card for add form */
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-top: 20px;
+      max-width: 600px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
+      table, .card {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/reports">Laporan</a>
+    <a href="/admin/users">Manajemen Pengguna</a>
+    <a href="/admin/educations">Edukasi</a>
+    <a href="/admin/surveys">Survey</a>
+    <a href="/logout">Logout</a>
+  </div>
+
+  <main style="padding:20px;">
+    <h2>Manajemen Anggota</h2>
+
+    <!-- Tabel daftar anggota -->
+    <table>
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range .users }}
+        <tr>
+          <td>{{ .Name }}</td>
+          <td>{{ .Email }}</td>
+          <td>{{ .Role }}</td>
+          <td class="actions">
+            <!-- Form update -->
+            <form action="/admin/users/{{ .ID }}/update" method="post">
+              <input type="text" name="name" value="{{ .Name }}">
+              <select name="role">
+                <option value="user" {{ if eq .Role "user" }}selected{{ end }}>User</option>
+                <option value="admin" {{ if eq .Role "admin" }}selected{{ end }}>Admin</option>
+              </select>
+              <button type="submit" class="btn-update">Update</button>
+            </form>
+
+            <!-- Form hapus -->
+            <form action="/admin/users/{{ .ID }}/delete" method="post"
+                  onsubmit="return confirm('Yakin hapus anggota ini?');">
+              <button type="submit" class="btn-delete">Hapus</button>
+            </form>
+          </td>
+        </tr>
+        {{ else }}
+        <tr><td colspan="4">Belum ada anggota</td></tr>
+        {{ end }}
+      </tbody>
+    </table>
+
+    <!-- Form tambah anggota baru -->
+    <div class="card">
+      <h3>Tambah Anggota Baru</h3>
+      <form action="/admin/users" method="post">
+        <input type="text" name="name" placeholder="Nama" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <select name="role">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button type="submit" class="btn-update">Tambah</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

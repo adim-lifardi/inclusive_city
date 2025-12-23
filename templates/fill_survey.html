@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <title>Isi Survey</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4f46e5;
+      --primary-hover: #4338ca;
+      --secondary-color: #f9fafb;
+      --text-color: #374151;
+      --shadow: 0 6px 12px rgba(0,0,0,0.08);
+      --border-radius: 12px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: var(--secondary-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+    }
+
+    .question {
+      margin-bottom: 25px;
+      padding: 15px;
+      border: 1px solid #e5e7eb;
+      border-radius: var(--border-radius);
+      background: #f9fafb;
+    }
+
+    .question strong {
+      font-size: 1.1rem;
+      color: var(--primary-color);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      resize: vertical;
+      margin-top: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
+      outline: none;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    input[type="radio"] {
+      margin-right: 6px;
+    }
+
+    button {
+      padding: 12px 24px;
+      background: linear-gradient(90deg, var(--primary-color), #6366f1);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 4px 8px rgba(79,70,229,0.25);
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+      p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h2>Survey: {{ .survey.Title }}</h2>
+  <p>{{ .survey.Description }}</p>
+
+  <form action="/survey/submit" method="post">
+    <input type="hidden" name="survey_id" value="{{ .survey.ID }}">
+
+    {{ range .survey.Questions }}
+    <div class="question">
+      <p><strong>{{ .Text }}</strong></p>
+      {{ if eq .Type "essay" }}
+        <textarea name="answer_{{ .ID }}" placeholder="Jawaban Anda"></textarea>
+      {{ else if eq .Type "choice" }}
+        {{ range .Options }}
+          <label>
+            <input type="radio" name="answer_{{ $.ID }}" value="{{ .Text }}">
+            {{ .Text }}
+          </label>
+        {{ end }}
+      {{ end }}
+
+      <label>Komentar (opsional):</label>
+      <textarea name="comment_{{ .ID }}" placeholder="Tambahkan komentar..."></textarea>
+    </div>
+    {{ end }}
+
+    <button type="submit">📩 Kirim Jawaban</button>
+  </form>
+</body>
+</html>

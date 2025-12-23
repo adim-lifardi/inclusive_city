@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <title>Edit Jawaban Survey</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4f46e5;
+      --primary-hover: #4338ca;
+      --secondary-color: #f9fafb;
+      --text-color: #374151;
+      --light-gray: #e5e7eb;
+      --shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+      --border-radius: 12px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: var(--secondary-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 30px;
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 24px;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      background: linear-gradient(90deg, #4f46e5, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p {
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text-color);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 12px;
+      border: 1px solid var(--light-gray);
+      border-radius: 8px;
+      font-family: inherit;
+      resize: vertical;
+      margin-bottom: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
+      outline: none;
+    }
+
+    button {
+      padding: 12px 24px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: background-color 0.2s, transform 0.2s;
+      box-shadow: 0 4px 8px rgba(79,70,229,0.25);
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+        margin: 15px;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+      textarea {
+        min-height: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Edit Jawaban Survey</h2>
+    <p><strong>Pertanyaan:</strong> {{ .data.Question }}</p>
+
+    <form action="/survey/response/{{ .data.ResponseID }}/update" method="post">
+      <label>Jawaban:</label>
+      <textarea name="answer" required>{{ .data.Answer }}</textarea>
+
+      <label>Komentar:</label>
+      <textarea name="comment">{{ .data.Comment }}</textarea>
+
+      <button type="submit">💾 Simpan Perubahan</button>
+    </form>
+  </div>
+</body>
+</html>

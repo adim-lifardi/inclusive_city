@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Hasil Survey Saya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4f46e5;
+      --primary-hover: #4338ca;
+      --danger-color: #dc2626;
+      --secondary-color: #f9fafb;
+      --text-color: #374151;
+      --shadow: 0 6px 12px rgba(0,0,0,0.08);
+      --border-radius: 10px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: var(--secondary-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      padding: 30px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: #fff;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f3f4f6;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #f9fafb;
+    }
+
+    a.button {
+      display: inline-block;
+      padding: 10px 16px;
+      background: var(--primary-color);
+      color: #fff;
+      text-decoration: none;
+      border-radius: var(--border-radius);
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: var(--shadow);
+    }
+
+    a.button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-edit {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      margin-right: 10px;
+    }
+
+    .btn-edit:hover {
+      text-decoration: underline;
+    }
+
+    .btn-delete {
+      background-color: var(--danger-color);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-delete:hover {
+      background-color: #b91c1c;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      table {
+        font-size: 0.9rem;
+      }
+      h2 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h2>Hasil Survey Saya</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Survey</th>
+        <th>Pertanyaan</th>
+        <th>Jawaban</th>
+        <th>Komentar</th>
+        <th>Tanggal</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range .results }}
+      <tr>
+        <td>{{ .SurveyTitle }}</td>
+        <td>{{ .Question }}</td>
+        <td>{{ .Answer }}</td>
+        <td>{{ .Comment }}</td>
+        <td>{{ .CreatedAt }}</td>
+        <td>
+          <a href="/survey/response/{{ .ResponseID }}/edit" class="btn-edit">Edit</a>
+          <form action="/survey/response/{{ .ResponseID }}/delete" method="post"
+                onsubmit="return confirm('Yakin hapus jawaban ini?');" style="display:inline;">
+            <button type="submit" class="btn-delete">Hapus</button>
+          </form>
+        </td>
+      </tr>
+      {{ else }}
+      <tr><td colspan="6"><em>Belum ada jawaban survey</em></td></tr>
+      {{ end }}
+    </tbody>
+  </table>
+
+  <a class="button" href="/user/survey/dashboard">← Kembali ke Dashboard</a>
+</body>
+</html>

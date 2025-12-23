@@ -1,0 +1,235 @@
+<!doctype html>
+<html>
+<head>
+    <title>Manajemen Survey</title>
+    <meta charset="utf-8">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #f9fafb;
+            color: #333;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #2563eb, #1e40af);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: #fff;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 6px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        h2, h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+
+        /* Table */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f9fafb;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+            background: #f3f4f6;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+            margin-top: 6px;
+        }
+
+        button:hover {
+            background-color: #1e40af;
+        }
+
+        .delete-btn {
+            background-color: #dc2626;
+        }
+
+        .delete-btn:hover {
+            background-color: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/reports">Laporan</a>
+    <a href="/admin/users">Manajemen Pengguna</a>
+    <a href="/admin/educations">Edukasi</a>
+    <a href="/admin/surveys">Survey</a>
+    <a href="/logout">Logout</a>
+  </div>
+
+  <div class="container">
+    <h2>Manajemen Survey</h2>
+
+    <!-- Daftar survey -->
+    <table>
+        <thead>
+            <tr>
+                <th>Judul</th>
+                <th>Deskripsi</th>
+                <th>Pertanyaan</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{ range .surveys }}
+            <tr>
+                <td>{{ .Title }}</td>
+                <td>{{ .Description }}</td>
+                <td>
+                    <!-- Daftar pertanyaan -->
+                    <ul>
+                        {{ range .Questions }}
+                        <li>
+                            <strong>{{ .Text }}</strong> (Tipe: {{ .Type }})
+                            <form action="/admin/surveys/questions/{{ .ID }}/update" method="post">
+                                <input type="text" name="question_text" value="{{ .Text }}">
+                                <select name="type">
+                                    <option value="essay" {{ if eq .Type "essay" }}selected{{ end }}>Esai</option>
+                                    <option value="choice" {{ if eq .Type "choice" }}selected{{ end }}>Pilihan</option>
+                                </select>
+                                <button type="submit">Update Pertanyaan</button>
+                            </form>
+                            <form action="/admin/surveys/questions/{{ .ID }}/delete" method="post"
+                                onsubmit="return confirm('Yakin hapus pertanyaan ini?');">
+                                <button type="submit" class="delete-btn">Hapus Pertanyaan</button>
+                            </form>
+
+                            {{ if eq .Type "choice" }}
+                            <ul>
+                                {{ range .Options }}
+                                <li>
+                                    {{ .Text }}
+                                    <form action="/admin/surveys/options/{{ .ID }}/update" method="post">
+                                        <input type="text" name="option_text" value="{{ .Text }}">
+                                        <button type="submit">Update Opsi</button>
+                                    </form>
+                                    <form action="/admin/surveys/options/{{ .ID }}/delete" method="post"
+                                        onsubmit="return confirm('Yakin hapus opsi ini?');">
+                                        <button type="submit" class="delete-btn">Hapus Opsi</button>
+                                    </form>
+                                </li>
+                                {{ else }}
+                                <li>Belum ada opsi</li>
+                                {{ end }}
+                            </ul>
+                            <form action="/admin/surveys/questions/{{ .ID }}/options" method="post">
+                                <input type="text" name="option_text" placeholder="Opsi baru" required>
+                                <button type="submit">Tambah Opsi</button>
+                            </form>
+                            {{ end }}
+                        </li>
+                        {{ else }}
+                        <li>Belum ada pertanyaan</li>
+                        {{ end }}
+                    </ul>
+
+                    <form action="/admin/surveys/{{ .ID }}/questions" method="post">
+                        <input type="text" name="question_text" placeholder="Pertanyaan baru" required>
+                        <select name="type">
+                            <option value="essay">Esai</option>
+                            <option value="choice">Pilihan</option>
+                        </select>
+                        <button type="submit">Tambah Pertanyaan</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="/admin/surveys/{{ .ID }}/update" method="post">
+                        <input type="text" name="title" value="{{ .Title }}">
+                        <textarea name="description">{{ .Description }}</textarea>
+                        <button type="submit">Update Survey</button>
+                    </form>
+                    <form action="/admin/surveys/{{ .ID }}/delete" method="post"
+                        onsubmit="return confirm('Yakin hapus survey ini?');">
+                        <button type="submit" class="delete-btn">Hapus Survey</button>
+                    </form>
+                </td>
+            </tr>
+            {{ else }}
+            <tr>
+                <td colspan="4">Belum ada survey</td>
+            </tr>
+            {{ end }}
+        </tbody>
+    </table>
+
+    <!-- Form tambah survey -->
+    <div class="card">
+      <h3>Buat Survey Baru</h3>
+      <form action="/admin/surveys" method="post">
+          <input type="text" name="title" placeholder="Judul survey" required>
+          <textarea name="description" placeholder="Deskripsi survey"></textarea>
+          <button type="submit">Buat Survey</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

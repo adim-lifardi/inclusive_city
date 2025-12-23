@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard User</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4f46e5;
+      --primary-hover: #4338ca;
+      --secondary-color: #f9fafb;
+      --text-color: #374151;
+      --shadow: 0 6px 12px rgba(0,0,0,0.08);
+      --border-radius: 10px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: var(--secondary-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    nav {
+      background: linear-gradient(90deg, var(--primary-color), #6366f1);
+      padding: 12px 20px;
+      display: flex;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #dbeafe;
+    }
+
+    main {
+      padding: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    h3 {
+      margin-top: 30px;
+      font-size: 1.3rem;
+      color: var(--primary-color);
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: #fff;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-top: 15px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background-color: #f3f4f6;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #f9fafb;
+    }
+
+    a.button {
+      display: inline-block;
+      padding: 8px 14px;
+      background: var(--primary-color);
+      color: #fff;
+      text-decoration: none;
+      border-radius: var(--border-radius);
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    a.button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      table {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/user/dashboard">Dashboard</a>
+    <a href="/user/survey/dashboard">Survey</a>
+    <a href="/educations">Edukasi</a>
+    <a href="/user/reports">Reports</a>
+    <a href="/logout">Logout</a>
+  </nav>
+
+  <main>
+    <h2>Dashboard User</h2>
+
+    <!-- Daftar survey -->
+    <h3>Survey Tersedia</h3>
+    <table>
+      <thead>
+        <tr><th>Judul</th><th>Deskripsi</th><th>Aksi</th></tr>
+      </thead>
+      <tbody>
+        {{ range .surveys }}
+        <tr>
+          <td>{{ .Title }}</td>
+          <td>{{ .Description }}</td>
+          <td><a class="button" href="/survey/{{ .ID }}/fill">Isi Survey</a></td>
+        </tr>
+        {{ else }}
+        <tr><td colspan="3">Belum ada survey</td></tr>
+        {{ end }}
+      </tbody>
+    </table>
+
+    <!-- Daftar laporan -->
+    <h3>Laporan Saya</h3>
+    <table>
+      <thead>
+        <tr><th>Judul</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {{ range .reports }}
+        <tr>
+          <td>{{ .Title }}</td>
+          <td>{{ .Status }}</td>
+        </tr>
+        {{ else }}
+        <tr><td colspan="3">Belum ada laporan</td></tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

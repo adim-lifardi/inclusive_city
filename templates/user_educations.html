@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Materi Edukasi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4f46e5;
+      --primary-hover: #4338ca;
+      --secondary-color: #f9fafb;
+      --text-color: #374151;
+      --shadow: 0 6px 12px rgba(0,0,0,0.08);
+      --border-radius: 10px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: var(--secondary-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    nav {
+      background: linear-gradient(90deg, var(--primary-color), #6366f1);
+      padding: 12px 20px;
+      display: flex;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #dbeafe;
+    }
+
+    main {
+      padding: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    form.search {
+      margin-bottom: 25px;
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: var(--border-radius);
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
+      outline: none;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      background: linear-gradient(90deg, var(--primary-color), #6366f1);
+      color: #fff;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 4px 8px rgba(79,70,229,0.25);
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: var(--border-radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+      color: var(--primary-color);
+    }
+
+    .card h3 a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s;
+    }
+
+    .card h3 a:hover {
+      color: var(--primary-hover);
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: #444;
+      font-size: 1rem;
+    }
+
+    .card img, .card video {
+      display: block;
+      margin-top: 12px;
+      border-radius: 8px;
+      max-width: 100%;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .card img:hover, .card video:hover {
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      main {
+        padding: 15px;
+      }
+      h2 {
+        font-size: 1.4rem;
+      }
+      .card {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/user/dashboard">Dashboard</a>
+    <a href="/user/survey/dashboard">Survey</a>
+    <a href="/educations">Edukasi</a>
+    <a href="/user/reports">Reports</a>
+    <a href="/logout">Logout</a>
+  </nav>
+
+  <main>
+    <h2>Materi Edukasi</h2>
+
+    <!-- Search bar -->
+    <form class="search" action="/educations" method="get">
+      <input type="text" name="q" placeholder="Cari materi edukasi..." value="{{ .query }}">
+      <button type="submit">Cari</button>
+    </form>
+
+    <ul>
+      {{ range .educations }}
+        <li class="card">
+          <h3><a href="/educations/{{ .EduID }}">{{ .Title }}</a></h3>
+          <p>{{ .Content }}</p>
+          {{ if eq .MediaType "image" }}
+            <img src="{{ .MediaPath }}" alt="Edukasi">
+          {{ else if eq .MediaType "video" }}
+            <video controls src="{{ .MediaPath }}"></video>
+          {{ end }}
+        </li>
+      {{ else }}
+        <li>Tidak ada materi edukasi ditemukan.</li>
+      {{ end }}
+    </ul>
+  </main>
+</body>
+</html>
